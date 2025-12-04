@@ -1,0 +1,40 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_sae
+    environment:
+      MYSQL_ROOT_PASSWORD: butinfo
+      MYSQL_DATABASE: sae
+      MYSQL_USER: eleve
+      MYSQL_PASSWORD: vitrygtr
+    volumes:
+      - ./mysql_data:/var/lib/mysql
+    networks:
+      - sae
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin_sae
+    environment:
+      PMA_HOST: mysql
+      MYSQL_ROOT_PASSWORD: butinfo
+
+    depends_on:
+      - mysql
+    networks:
+      - sae
+
+  webserver:
+    image: localhost:5000/sae:latest
+    container_name: webserver_sae
+    networks:
+      - sae
+      - center_center
+    depends_on:
+      - mysql
+
+networks:
+  sae:
+    driver: bridge
+  center_center:
+    external: true
