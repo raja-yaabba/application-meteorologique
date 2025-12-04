@@ -25,7 +25,7 @@ services:
       - sae
 
   webserver:
-    image: localhost:5000/sae:latest
+    image: sae:latest
     container_name: webserver_sae
     networks:
       - sae
