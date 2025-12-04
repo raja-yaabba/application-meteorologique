@@ -1,0 +1,20 @@
+# Git
+.git
+.gitignore
+
+# Données locales
+mysql_data
+vendor
+node_modules
+docker/mysql_data
+docker/mysql_data/*
+*.sock
+
+# Fichiers volumineux ou inutiles
+composer_2.phar
+*.log
+.DS_Store
+
+# Docker lui-même
+docker-compose.yml
+docker-compose.override.yml
